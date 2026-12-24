@@ -1,0 +1,234 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent !important;
+  color-scheme: dark;
+}
+
+#app { display: flex; flex-direction: column; width: 100%; height: 100%; background: transparent !important; }
+
+.tabbar {
+  height: 30px;
+  flex: 0 0 30px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px;
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.tabs-scroll {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.tabs-scroll::-webkit-scrollbar { display: none; }
+
+.tabs { position: relative; display: flex; align-items: center; gap: 3px; height: 100%; padding: 0 3px; width: max-content; min-width: 100%; }
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 23px;
+  min-width: 84px;
+  max-width: 160px;
+  margin-top: 3px;
+  padding: 0 5px 0 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: rgba(255, 255, 255, .58);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background .15s ease, color .15s ease;
+  animation: tabIn .18s ease both;
+}
+.tab:hover { background: rgba(255, 255, 255, .05); color: rgba(255, 255, 255, .85); }
+.tab.active {
+  background: rgba(255, 255, 255, .09);
+  border-color: rgba(255, 255, 255, .08);
+  color: #fff;
+  font-weight: 700;
+}
+.tab.dragging { opacity: .4; }
+.tab.drop-left { box-shadow: -2px 0 0 0 rgba(255, 255, 255, .8); }
+.tab.drop-right { box-shadow: 2px 0 0 0 rgba(255, 255, 255, .8); }
+.tab .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab .dot {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.tab.dirty .dot { opacity: .9; }
+.tab .close {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1;
+  color: inherit;
+  opacity: .3;
+  transition: opacity .15s ease, background .15s ease;
+}
+.tab:hover .close, .tab.active .close { opacity: .7; }
+.tab .close:hover { opacity: 1; background: rgba(255, 255, 255, .1); }
+.tab input.rename {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 3px;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  padding: 1px 4px;
+  outline: none;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  width: 0;
+  background: rgba(255, 255, 255, .8);
+  transition: transform .2s ease, width .2s ease;
+  pointer-events: none;
+}
+
+.add-tab {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 5px;
+  background: transparent;
+  color: rgba(255, 255, 255, .7);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.add-tab::before { content: '+'; line-height: 1; }
+.add-tab:hover { background: rgba(255, 255, 255, .09); color: #fff; }
+
+.editor-host { flex: 1; min-height: 0; position: relative; background: transparent !important; }
+#editor-container { width: 100%; height: 100%; background: transparent !important; }
+#editor-container.switching { animation: editorIn .16s ease both; }
+
+.loading {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  color: rgba(255, 255, 255, .65);
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.loading.hidden { opacity: 0; }
+
+.context-menu {
+  position: fixed;
+  z-index: 50;
+  min-width: 150px;
+  padding: 4px;
+  border-radius: 7px;
+  background: rgba(20, 20, 20, .94);
+  border: 1px solid rgba(255, 255, 255, .14);
+  animation: menuIn .14s ease both;
+}
+.context-menu[hidden] { display: none; }
+.context-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 9px;
+  cursor: pointer;
+  transition: background .14s ease;
+}
+.context-menu button:hover { background: rgba(255, 255, 255, .1); }
+.menu-sep { height: 1px; margin: 3px 5px; background: rgba(255, 255, 255, .1); }
+
+.toast {
+  position: fixed;
+  right: 10px;
+  bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 5px;
+  background: rgba(20, 20, 20, .94);
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Transparent Monaco surface */
+html, body, #app, .editor-host, #editor-container,
+.monaco-editor,
+.monaco-editor .monaco-editor-background,
+.monaco-editor .margin,
+.monaco-editor .margin-view-overlays,
+.monaco-editor .view-overlays,
+.monaco-editor .view-lines,
+.monaco-editor .lines-content,
+.monaco-editor .scrollable,
+.monaco-editor .overflow-guard,
+.monaco-editor .cursors-layer,
+.monaco-editor .glyph-margin,
+.monaco-editor .minimap {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+.monaco-editor .line-numbers { font-weight: 600; }
+.monaco-editor,
+.monaco-editor:focus,
+.monaco-editor:focus-within {
+  outline: none !important;
+  outline-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.monaco-editor .inputarea:focus { outline: none !important; }
+
+@keyframes tabIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@keyframes editorIn { from { opacity: .5; } to { opacity: 1; } }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
