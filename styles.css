@@ -1,0 +1,259 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent !important;
+  color-scheme: dark;
+}
+
+#app { display: flex; flex-direction: column; width: 100%; height: 100%; background: transparent !important; }
+
+.tabbar {
+  height: 40px;
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+}
+
+.tabs-scroll {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.tabs-scroll::-webkit-scrollbar { display: none; }
+
+.tabs { position: relative; display: flex; align-items: center; gap: 4px; height: 100%; padding: 0 4px; width: max-content; min-width: 100%; }
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  min-width: 104px;
+  max-width: 210px;
+  margin-top: 4px;
+  padding: 0 8px 0 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, .6);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+  animation: tabIn .2s ease both;
+}
+.tab:hover { background: rgba(255, 255, 255, .06); color: rgba(255, 255, 255, .88); }
+.tab.active {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .1);
+  color: #fff;
+  font-weight: 700;
+}
+.tab.dragging { opacity: .4; }
+.tab.drop-left { box-shadow: -2px 0 0 0 rgba(255, 255, 255, .8); }
+.tab.drop-right { box-shadow: 2px 0 0 0 rgba(255, 255, 255, .8); }
+.tab .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab .dot {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+.tab.dirty .dot { opacity: .9; }
+.tab .close {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1;
+  color: inherit;
+  opacity: .35;
+  transition: opacity .15s ease, background .15s ease;
+}
+.tab:hover .close, .tab.active .close { opacity: .75; }
+.tab .close:hover { opacity: 1; background: rgba(255, 255, 255, .12); }
+.tab input.rename {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 4px;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  padding: 2px 5px;
+  outline: none;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: rgba(255, 255, 255, .85);
+  transition: transform .22s ease, width .22s ease;
+  pointer-events: none;
+}
+
+.add-tab {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, .75);
+  font-family: 'Inter', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.add-tab::before { content: '+'; line-height: 1; }
+.add-tab:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+
+.editor-host { flex: 1; min-height: 0; position: relative; background: transparent !important; }
+#editor-container { width: 100%; height: 100%; background: transparent !important; }
+#editor-container.switching { animation: editorIn .18s ease both; }
+
+.loading {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  color: rgba(255, 255, 255, .7);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.loading.hidden { opacity: 0; }
+
+.statusbar {
+  height: 24px;
+  flex: 0 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px;
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, .09);
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .65);
+  user-select: none;
+}
+.status-spacer { flex: 1; }
+.status-lang { color: #fff; font-weight: 700; letter-spacing: .05em; }
+.status-saved { color: rgba(255, 255, 255, .65); }
+.status-saved.unsaved { color: #fff; }
+.run-btn {
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  padding: 2px 10px;
+  cursor: pointer;
+  transition: background .18s ease;
+}
+.run-btn:hover { background: rgba(255, 255, 255, .1); }
+
+.context-menu {
+  position: fixed;
+  z-index: 50;
+  min-width: 168px;
+  padding: 5px;
+  border-radius: 8px;
+  background: rgba(20, 20, 20, .94);
+  border: 1px solid rgba(255, 255, 255, .16);
+  animation: menuIn .14s ease both;
+}
+.context-menu[hidden] { display: none; }
+.context-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 10px;
+  cursor: pointer;
+  transition: background .14s ease;
+}
+.context-menu button:hover { background: rgba(255, 255, 255, .1); }
+.menu-sep { height: 1px; margin: 4px 6px; background: rgba(255, 255, 255, .12); }
+
+.toast {
+  position: fixed;
+  right: 14px;
+  bottom: 36px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: rgba(20, 20, 20, .94);
+  border: 1px solid rgba(255, 255, 255, .16);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Transparent Monaco surface */
+html, body, #app, .editor-host, #editor-container,
+.monaco-editor,
+.monaco-editor .monaco-editor-background,
+.monaco-editor .margin,
+.monaco-editor .margin-view-overlays,
+.monaco-editor .view-overlays,
+.monaco-editor .view-lines,
+.monaco-editor .lines-content,
+.monaco-editor .scrollable,
+.monaco-editor .overflow-guard,
+.monaco-editor .cursors-layer,
+.monaco-editor .glyph-margin,
+.monaco-editor .minimap {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+.monaco-editor .line-numbers { font-weight: 600; }
+
+@keyframes tabIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes editorIn { from { opacity: .5; } to { opacity: 1; } }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
