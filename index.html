@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,63 +6,103 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>MonacoCZK</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background: #100b0b;
+      color: #fff;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    .warning {
+      width: 100%;
+      max-width: 360px;
+      padding: 15px;
+      background: #260d10;
+      border: 1px solid #a52b36;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .warning-icon {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #601b23;
+      border-radius: 50%;
+      color: #ff626d;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ff6671;
+    }
+
+    p {
+      margin: 0 0 11px;
+      color: #d8bfc1;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .url {
+      display: block;
+      padding: 9px 7px;
+      background: #16090b;
+      border: 1px solid #713039;
+      border-radius: 6px;
+      color: #ff8189;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+
+    .hint {
+      margin-top: 9px;
+      margin-bottom: 0;
+      font-size: 10px;
+      color: #a98b8e;
+    }
+  </style>
 </head>
+
 <body>
-  <div id="app">
-    <header class="tabbar">
-      <div class="tabs-scroll" id="tabs-scroll">
-        <div class="tabs" id="tabs">
-          <div class="tab-indicator" id="tab-indicator"></div>
-        </div>
-      </div>
-      <button class="add-tab" id="add-tab" title="New tab (Ctrl+T)" aria-label="New tab"></button>
-    </header>
+  <div class="warning">
+    <div class="warning-icon">!</div>
 
-    <main class="editor-host" id="editor-host">
-      <div id="editor-container"></div>
-      <div class="loading" id="loading">loading editor</div>
-    </main>
+    <h3>Monaco Unavailable</h3>
 
+    <p>
+      Please go to <strong>CzkMonacos.WTF</strong>
+      to get a Monaco!
+    </p>
+
+    <span class="url">
+      https://czkmonacos.wtf/SlateMonaco
+    </span>
+
+    <p class="hint">
+      Change your WebView URL to the address above.
+    </p>
   </div>
-
-  <div class="context-menu" id="context-menu" hidden>
-    <button data-act="rename">Rename</button>
-    <button data-act="duplicate">Duplicate</button>
-    <div class="menu-sep"></div>
-    <button data-act="close">Close</button>
-    <button data-act="close-others">Close others</button>
-    <button data-act="close-right">Close to the right</button>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
-  <script>
-    (function () {
-      var loading = document.getElementById('loading');
-      setTimeout(function () {
-        if (!window.__czkMonacoLoaded && loading) {
-          loading.textContent = 'Monaco CDN unavailable — check internet';
-        }
-      }, 15000);
-
-      require.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs' } });
-      require(['vs/editor/editor.main'], function () {
-        window.__czkMonacoLoaded = true;
-        var luau = document.createElement('script');
-        luau.src = './luau.js';
-        luau.onload = function () {
-          var app = document.createElement('script');
-          app.src = './app.js';
-          document.head.appendChild(app);
-        };
-        document.head.appendChild(luau);
-      });
-    })();
-  </script>
 </body>
 </html>
